@@ -18,6 +18,7 @@ import MicroLearning from './pages/learning/MicroLearning';
 import LessonView from './pages/learning/LessonView';
 import InterviewBot from './pages/interview/InterviewBot';
 import ProtectedRoute from './components/ProtectedRoute';
+import CertificationDemo from './pages/demo/CertificationDemo';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           {/* Public Routes */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/kiosk" element={<KioskHome />} />
+          <Route path="/demo/certificates" element={<CertificationDemo />} />
           
           {/* Candidate Auth Routes */}
           <Route path="/login" element={<Login />} />

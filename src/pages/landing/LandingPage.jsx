@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ShieldCheck, TrendingUp, Users, CheckCircle, MapPin, Search, Grid, HelpCircle, BookOpen, Clock, Award } from 'lucide-react';
 import Button from '../../components/ui/Button';
 import Card from '../../components/ui/Card';
+import Badge from '../../components/ui/Badge';
 import '../../styles/LandingPage.css';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -319,9 +320,5 @@ const LandingPage = () => {
         </div>
     );
 };
-// Helper component for badges used in this file if not auto-imported
-const Badge = ({ children, variant, className }) => (
-    <span className={`badge badge-${variant} ${className}`}>{children}</span>
-);
 
 export default LandingPage;
