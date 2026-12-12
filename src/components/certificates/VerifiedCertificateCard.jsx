@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle, Shield, TrendingUp, Award, ExternalLink, Download, Share2, AlertCircle } from 'lucide-react';
+import { CheckCircle, Shield, TrendingUp, Award, ExternalLink, Download, Share2, AlertCircle, User } from 'lucide-react';
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
 import './VerifiedCertificateCard.css';
@@ -76,6 +76,32 @@ const VerifiedCertificateCard = ({ certificate, compact = false }) => {
                     </button>
                 </div>
             </div>
+
+            {/* Candidate Name Display */}
+            {result.extractedData.candidateName && (
+                <div className="cert-name-banner">
+                    <div className="name-icon">
+                        <User size={20} />
+                    </div>
+                    <div className="name-content">
+                        <span className="name-label">Certificate Holder</span>
+                        <h4 className="name-value">{result.extractedData.candidateName}</h4>
+                        {result.crossVerification && result.crossVerification.nameMatch && (
+                            <div className="name-verification">
+                                {result.crossVerification.nameMatch.isMatch ? (
+                                    <span className="verification-badge verified">
+                                        <CheckCircle size={14} /> Name Verified ({result.crossVerification.nameMatch.matchPercentage}% match)
+                                    </span>
+                                ) : (
+                                    <span className="verification-badge unverified">
+                                        <AlertCircle size={14} /> Name mismatch detected
+                                    </span>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
 
             {/* Verification Status Banner */}
             <div className="verification-banner" style={{ background: `${getVerificationColor()}15`, borderLeft: `4px solid ${getVerificationColor()}` }}>

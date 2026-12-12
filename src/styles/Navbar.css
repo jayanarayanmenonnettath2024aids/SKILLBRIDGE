@@ -54,10 +54,29 @@
     font-weight: 500;
     color: var(--color-text-secondary);
     transition: color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .nav-link:hover {
     color: var(--color-primary);
+}
+
+.nav-link-highlight {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white !important;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: all var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.25);
+}
+
+.nav-link-highlight:hover {
+    color: white !important;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
 }
 
 .nav-toggle {

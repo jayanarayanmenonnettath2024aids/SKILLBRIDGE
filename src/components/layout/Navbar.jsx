@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Globe, User, Briefcase, BookOpen, LogOut, ChevronDown } from 'lucide-react';
+import { Menu, X, Globe, User, Briefcase, BookOpen, LogOut, ChevronDown, Shield } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import '../../styles/Navbar.css';
@@ -53,6 +53,10 @@ const Navbar = () => {
                             <Link to="/learning" className="nav-link">
                                 <BookOpen size={18} />
                                 <span>{t('nav.learning')}</span>
+                            </Link>
+                            <Link to="/demo/certificates" className="nav-link nav-link-highlight">
+                                <Shield size={18} />
+                                <span>Verify Certificate</span>
                             </Link>
                         </>
                     )}
@@ -163,6 +167,9 @@ const Navbar = () => {
                             <Link to="/internships" className="mobile-link" onClick={() => setIsOpen(false)}>{t('nav.internships')}</Link>
                             <Link to="/learning" className="mobile-link mobile-link-accent" onClick={() => setIsOpen(false)}>
                                 <BookOpen size={18} style={{ marginRight: '8px' }} /> {t('nav.learning')}
+                            </Link>
+                            <Link to="/demo/certificates" className="mobile-link mobile-link-accent" onClick={() => setIsOpen(false)}>
+                                <Shield size={18} style={{ marginRight: '8px' }} /> Verify Certificate
                             </Link>
                         </>
                     )}
