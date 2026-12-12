@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import JobCard from '../../components/jobs/JobCard';
 import JobFilter from '../../components/jobs/JobFilter';
 import { useLanguage } from '../../context/LanguageContext';
@@ -8,6 +9,7 @@ import { Search, MapPin, SlidersHorizontal, X } from 'lucide-react';
 
 const JobListings = () => {
     const { t } = useLanguage();
+    const navigate = useNavigate();
     const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const [locationSearch, setLocationSearch] = useState('');
@@ -117,8 +119,15 @@ const JobListings = () => {
         return matchesSearch && matchesLocation && matchesJobType && matchesLocationFilter && matchesSalary;
     });
 
-    const handleApply = (jobId) => {
-        console.log(`Applying for job ${jobId}`);
+    const handleApply = (job) => {
+        // Navigate to interview bot with job details
+        navigate('/interview', {
+            state: {
+                title: job.title,
+                company: job.company,
+                matchScore: job.matchScore || 75
+            }
+        });
     };
 
     return (

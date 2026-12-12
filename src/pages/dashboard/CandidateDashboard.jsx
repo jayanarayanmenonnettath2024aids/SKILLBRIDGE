@@ -1,16 +1,32 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import MatchScore from '../../components/dashboard/MatchScore';
 import CredentialCard from '../../components/dashboard/CredentialCard';
 import '../../styles/Dashboard.css';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import Button from '../../components/ui/Button';
-import { Briefcase, TrendingUp, BookOpen, Clock, Users, MapPin, IndianRupee } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Briefcase, TrendingUp, BookOpen, Clock, Users, MapPin, IndianRupee, ChevronLeft, ChevronRight, Calendar } from 'lucide-react';
 
 const CandidateDashboard = () => {
     const { user } = useAuth();
     const { t } = useLanguage();
+    const navigate = useNavigate();
+    const internshipScrollRef = useRef(null);
+
+    const scrollInternships = (direction) => {
+        if (internshipScrollRef.current) {
+            const scrollAmount = 300;
+            const newScrollLeft = direction === 'left' 
+                ? internshipScrollRef.current.scrollLeft - scrollAmount
+                : internshipScrollRef.current.scrollLeft + scrollAmount;
+            
+            internshipScrollRef.current.scrollTo({
+                left: newScrollLeft,
+                behavior: 'smooth'
+            });
+        }
+    };
 
     // Mock Data
     const jobMatches = [
@@ -182,7 +198,14 @@ const CandidateDashboard = () => {
                                 <MatchScore score={job.score} size={100} />
                                 <h4 className="job-match-title">{job.title}</h4>
                                 <p className="job-match-company">{job.company}</p>
-                                <Button variant="outline" size="sm" className="apply-btn">{t('apply')}</Button>
+                                <Button 
+                                    variant="outline" 
+                                    size="sm" 
+                                    className="apply-btn"
+                                    onClick={() => navigate('/interview', { 
+                                        state: { title: job.title, company: job.company, matchScore: job.score } 
+                                    })}
+                                >{t('apply')}</Button>
                             </div>
                         ))}
                     </div>
@@ -224,7 +247,12 @@ const CandidateDashboard = () => {
                                 <span><Clock size={14} /> {intern.duration}</span>
                                 <span className="stipend-text"><IndianRupee size={14} /> {intern.stipend}</span>
                             </div>
-                            <Button style={{ width: '100%', height: '44px', borderRadius: '12px' }}>
+                            <Button 
+                                style={{ width: '100%', height: '44px', borderRadius: '12px' }}
+                                onClick={() => navigate('/interview', { 
+                                    state: { title: intern.title, company: intern.company, matchScore: 80 } 
+                                })}
+                            >
                                 Apply Now
                             </Button>
                         </div>

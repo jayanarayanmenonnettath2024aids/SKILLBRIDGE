@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { X, MapPin, Building2, Briefcase, DollarSign, Clock, Users } from 'lucide-react';
 import Card from '../ui/Card';
 import Button from '../ui/Button';
@@ -6,8 +7,21 @@ import Badge from '../ui/Badge';
 import MatchScore from '../dashboard/MatchScore';
 import '../../styles/JobDetailsModal.css';
 
-const JobDetailsModal = ({ job, onClose, onApply, hasResume }) => {
+const JobDetailsModal = ({ job, onClose, hasResume }) => {
+    const navigate = useNavigate();
+    
     if (!job) return null;
+
+    const handleApply = () => {
+        navigate('/interview', {
+            state: {
+                title: job.title,
+                company: job.company,
+                matchScore: job.matchScore || 75
+            }
+        });
+        onClose();
+    };
 
     return (
         <div className="modal-overlay" onClick={onClose}>
@@ -101,7 +115,7 @@ const JobDetailsModal = ({ job, onClose, onApply, hasResume }) => {
 
                     <div className="modal-footer">
                         <Button variant="outline" onClick={onClose}>Close</Button>
-                        <Button onClick={() => onApply(job)}>Apply Now</Button>
+                        <Button onClick={handleApply}>Apply Now</Button>
                     </div>
                 </Card>
             </div>
